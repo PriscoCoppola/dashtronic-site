@@ -78,14 +78,34 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .hero .facts { margin: 14px 0 0; font-size: 15px; color: rgba(255, 253, 248, 0.7); }
 
-/* Screenshots */
+/* Screenshots: a row to swipe on phones and tablets, all six side by side on wide screens.
+   No scrollbar: the next screenshot peeking in shows that the row scrolls. Every screenshot
+   stops with its left edge on the page margin, the last one at the end of the row. */
 .gallery {
-  display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
-  padding: 0 20px 16px; margin: -40px auto 0; max-width: 1200px;
+  display: flex; gap: 14px;
+  margin: -40px auto 0; padding: 0 20px 24px; max-width: 1200px;
   list-style: none;
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-padding-inline: 20px;
+  scrollbar-width: none;
 }
-.gallery li { flex: 0 0 auto; scroll-snap-align: center; }
-.gallery img { display: block; width: 240px; height: auto; border-radius: 18px; box-shadow: 0 8px 24px rgba(5, 17, 12, 0.25); }
+.gallery::-webkit-scrollbar { display: none; }
+.gallery:focus-visible { outline-offset: -3px; }
+.gallery li { flex: 0 0 auto; scroll-snap-align: start; }
+.gallery img {
+  display: block; width: min(240px, 66vw); height: auto;
+  /* 18 px at 240 px wide, the same shape at any size (the image is 552 × 1200). */
+  border-radius: 7.5% / 3.45%;
+  box-shadow: 0 8px 24px rgba(5, 17, 12, 0.25);
+}
+
+@media (min-width: 1000px) {
+  .gallery {
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px;
+    overflow: visible; padding-bottom: 8px;
+  }
+  .gallery img { width: 100%; }
+}
 
 /* Sections */
 main { padding-bottom: 48px; }
