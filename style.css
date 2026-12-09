@@ -1,0 +1,138 @@
+/* BoxTronic website. Colours from the «Verde corsa» palette (plan, section 2). No external
+   fonts, scripts or trackers: the privacy policy promises it. */
+
+:root {
+  --green: #0F3D2E;
+  --green-text: #0F3D2E;
+  --accent: #1F7A5A;
+  --mint: #7FC8A9;
+  --amber: #F5C542;
+  --on-amber: #05110C;
+  --bg: #F2EDE3;
+  --card: #FFFDF8;
+  --text: #16231D;
+  --text-2: #56665B;
+  --separator: rgba(15, 61, 46, 0.10);
+  --radius-card: 16px;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --green: #123D2E;
+    --green-text: #7FC8A9;
+    --accent: #3FAF85;
+    --bg: #0B1410;
+    --card: #16231D;
+    --text: #F2EFE7;
+    --text-2: #9DB0A5;
+    --separator: rgba(255, 255, 255, 0.06);
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+a { color: var(--accent); text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; border-radius: 4px; }
+
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+.narrow { max-width: 720px; }
+
+.skip {
+  position: absolute; left: -9999px; top: 8px;
+  background: var(--amber); color: var(--on-amber); padding: 8px 12px; border-radius: 10px;
+}
+.skip:focus { left: 8px; }
+
+/* Header */
+.site-header { background: var(--green); color: #FFFDF8; }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-weight: 800; font-size: 20px; }
+.brand img { width: 36px; height: 36px; }
+.site-nav { display: flex; gap: 20px; }
+.site-nav a { color: #FFFDF8; text-decoration: none; font-weight: 600; opacity: 0.85; }
+.site-nav a:hover, .site-nav a[aria-current="page"] { opacity: 1; text-decoration: underline; text-decoration-color: var(--amber); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+
+/* Hero */
+.hero { background: var(--green); color: #FFFDF8; padding: 32px 0 64px; text-align: center; }
+.hero-icon { width: 128px; height: 128px; }
+.hero h1 { font-size: clamp(40px, 8vw, 64px); font-weight: 900; font-style: italic; margin: 12px 0 4px; letter-spacing: -0.5px; }
+.hero .subtitle { font-size: clamp(19px, 3vw, 24px); font-weight: 700; color: var(--mint); margin: 0 0 16px; }
+.hero .lead { max-width: 620px; margin: 0 auto 28px; font-size: 19px; color: rgba(255, 253, 248, 0.85); }
+.store-pill {
+  display: inline-block; background: var(--amber); color: var(--on-amber);
+  font-weight: 800; padding: 14px 24px; border-radius: 14px; text-decoration: none;
+}
+.hero .facts { margin: 14px 0 0; font-size: 15px; color: rgba(255, 253, 248, 0.7); }
+
+/* Screenshots */
+.gallery {
+  display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
+  padding: 0 20px 16px; margin: -40px auto 0; max-width: 1200px;
+  list-style: none;
+}
+.gallery li { flex: 0 0 auto; scroll-snap-align: center; }
+.gallery img { display: block; width: 240px; height: auto; border-radius: 18px; box-shadow: 0 8px 24px rgba(5, 17, 12, 0.25); }
+
+/* Sections */
+main { padding-bottom: 48px; }
+.section { padding: 40px 0 8px; }
+.section h2 { font-size: 28px; font-weight: 900; font-style: italic; color: var(--green-text); margin: 0 0 16px; line-height: 1.2; }
+.section h3 { font-size: 19px; margin: 28px 0 8px; color: var(--green-text); }
+
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; padding: 0; list-style: none; }
+.card {
+  background: var(--card); border: 0.5px solid var(--separator); border-radius: var(--radius-card);
+  padding: 20px 22px;
+}
+.card h3 { margin-top: 0; }
+.card ul { margin: 0; padding-left: 20px; }
+.card li + li { margin-top: 6px; }
+
+.privacy-band { background: var(--green); color: #FFFDF8; border-radius: var(--radius-card); padding: 24px; margin-top: 32px; }
+.privacy-band h2 { color: #FFFDF8; }
+.privacy-band a { color: var(--amber); font-weight: 700; }
+.privacy-band p { margin: 0 0 8px; }
+
+/* Text pages */
+.page-title { padding: 32px 0 0; }
+.page-title h1 { font-size: clamp(32px, 6vw, 44px); font-weight: 900; font-style: italic; color: var(--green-text); margin: 0 0 4px; }
+.page-title .updated { color: var(--text-2); margin: 0; }
+.prose h2 { font-size: 22px; font-weight: 800; color: var(--green-text); margin: 32px 0 8px; }
+.prose ul { padding-left: 22px; }
+.prose li + li { margin-top: 6px; }
+.summary { margin-top: 20px; }
+.summary p:last-child { margin-bottom: 0; }
+
+.contact { text-align: center; margin-top: 24px; }
+.contact .mail { font-size: 21px; font-weight: 800; }
+
+details {
+  background: var(--card); border: 0.5px solid var(--separator); border-radius: var(--radius-card);
+  padding: 14px 18px; margin: 10px 0;
+}
+details summary { cursor: pointer; font-weight: 700; }
+details[open] summary { margin-bottom: 8px; }
+details p:last-child, details ul:last-child, details ol:last-child { margin-bottom: 0; }
+
+/* Footer */
+.site-footer { border-top: 0.5px solid var(--separator); padding: 24px 0 40px; color: var(--text-2); font-size: 15px; }
+.site-footer nav { display: flex; gap: 18px; margin-bottom: 8px; flex-wrap: wrap; }
+.site-footer p { margin: 4px 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
